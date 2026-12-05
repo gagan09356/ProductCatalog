@@ -4,6 +4,7 @@ import com.scaler.productcatalogserviceevening.dtos.DummyJsonProductDto;
 import com.scaler.productcatalogserviceevening.dtos.DummyJsonProductListDto;
 import com.scaler.productcatalogserviceevening.models.Category;
 import com.scaler.productcatalogserviceevening.models.Product;
+import com.scaler.productcatalogserviceevening.models.State;
 import com.scaler.productcatalogserviceevening.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.restclient.RestTemplateBuilder;
@@ -21,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @Service
-//@Primary
+@Primary
 public class DummyJsonAPIService implements IProductService{
 
 
@@ -92,11 +93,12 @@ public class DummyJsonAPIService implements IProductService{
 
     private Product from(DummyJsonProductDto dummyJsonProductDto){
         Product product = new Product();
-        product.setId(dummyJsonProductDto.getId());
+       // product.setId(dummyJsonProductDto.getId());
         product.setName(dummyJsonProductDto.getTitle());
         product.setDescription(dummyJsonProductDto.getDescription());
         product.setPrice(dummyJsonProductDto.getPrice());
         product.setImageUrl(dummyJsonProductDto.getThumbnail());
+        product.setState(State.ACTIVE);
 
         Category category = new Category();
         category.setName(dummyJsonProductDto.getCategory());

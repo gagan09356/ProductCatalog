@@ -29,10 +29,10 @@ public class TokenCheckFilter extends OncePerRequestFilter {
 
         @Override
         protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-            /*if(request.getMethod().equals("GET")) {
+            if(request.getMethod().equals("GET")) {
                 filterChain.doFilter(request, response);
                 return;
-            }*/
+            }
             String authHeader = request.getHeader("Authorization");
             if(authHeader == null) {
                 System.out.println("Authorization header not present");

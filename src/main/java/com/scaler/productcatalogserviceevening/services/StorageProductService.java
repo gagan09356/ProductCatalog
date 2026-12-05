@@ -16,7 +16,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-@Primary
+//@Primary
 @Service
 public class StorageProductService implements IProductService {
 
@@ -67,8 +67,8 @@ public class StorageProductService implements IProductService {
     // Not using anymore
     @Override
     public List<Product> getAllProducts() {
-//        return productRepository.findAllByState(State.ACTIVE);
-        return null;
+        return productRepository.findAllByState(State.ACTIVE, Pageable.unpaged()).getContent();
+        //return null;
     }
 
     @Override
