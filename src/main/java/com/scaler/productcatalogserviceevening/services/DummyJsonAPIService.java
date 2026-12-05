@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @Service
-@Primary
+//@Primary
 public class DummyJsonAPIService implements IProductService{
 
 
