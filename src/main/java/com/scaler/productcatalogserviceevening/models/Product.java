@@ -17,7 +17,7 @@ public class Product extends BaseModel {
     private BigDecimal price;
     private String imageUrl;
     // Product M:1 Category
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne(cascade = CascadeType.MERGE)
     private Category category;
     private Double stock;
 }

@@ -106,7 +106,6 @@ public class StorageProductService implements IProductService {
     @Override
     public List<Product> createProducts(List<Product> products) {
         return productRepository.saveAll(products);
-
     }
 
 }
